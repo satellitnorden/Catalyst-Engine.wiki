@@ -15,3 +15,11 @@ Although not a standard part of C++, all major compilers has support for the "re
 **Declare functions noexcept by default**
 
 The code in Catalyst Engine does not throw. That should be made clear to the compiler and the reader. If a third party library is known to throw, ensure that exceptions do not propagate out of calls into the library.
+
+**Const correctness**
+
+Const correctness is a rad thing. Apply it EVERYWHERE. No really, if something can be marked const, it should be marked const. There's no penalty but just adds correctness to the code and makes the code more explicit in it's intentions. One exception though...
+
+**When returning an object by value, return it as non-const by default**
+
+When returning an object from a function by value, it is treated as an rvalue, making it eligible for moving. If it's marked const though, the compiler must generally reject it and instead copy the object, even if it's an rvalue. So, unless there's a compelling reason, when returning by value, don't mark the returned object as const.

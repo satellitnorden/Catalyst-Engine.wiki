@@ -23,3 +23,7 @@ Const correctness is a rad thing. Apply it EVERYWHERE. No really, if something c
 **When returning an object by value, return it as non-const by default**
 
 When returning an object from a function by value, it is treated as an rvalue, making it eligible for moving. If it's marked const though, the compiler must generally reject it and instead copy the object, even if it's an rvalue. So, unless there's a compelling reason, when returning by value, don't mark the returned object as const.
+
+**Prefer the StaticArray class over C-style arrays**
+
+The "StaticArray<>" class that implemented in the engine core is a "std::array<>"-like light wrapper around a C-style array. There should be basically no overhead to it, and keeps the code base consistent.

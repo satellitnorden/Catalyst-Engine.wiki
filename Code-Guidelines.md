@@ -27,3 +27,13 @@ When returning an object from a function by value, it is treated as an rvalue, m
 **Prefer the StaticArray<> class over C-style arrays**
 
 The "StaticArray<>" class that implemented in the engine core is a "std::array<>"-like light wrapper around a C-style array. There should be basically no overhead to it, and keeps the code base consistent.
+
+***Prefer const (reference)/non-const (reference) Get() pairs instead of Get()/Set() pairs***
+
+Consider that you want to modify the X component of the position of an entity. If all that exists is one Get()/Set() pair, of which the Get() returns a const-reference, from a client perspective you need to;
+
+1. Get the position of the object.
+2. Modify the X component on this local copy of the position.
+3. Set the position again, triggering a write to both the X, Y and Z components, even though the Y and Z components hasn't changed!
+
+This can be done in line instead if you have a get function that returns a non-const reference.

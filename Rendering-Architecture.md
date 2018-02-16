@@ -10,6 +10,6 @@ This is the layer where all the API specific things lives. This is basically a l
 
 This is the layer that takes the incoming API-agnostic instructions and structures and translates them into something that the target API can understand. It is free to make the most of the API-specific features that exist and implement the rendering system in an as optimized manner as possible.
 
-**The rendering layer**
+**The engine layer**
 
 This is the layer that all game code communicates with. This is the layer that takes incoming instructions and structures and redirects them to the relevant translation layer based on the target API. Code outside of this layer should never have to care about what underlying API is used.

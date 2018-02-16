@@ -12,4 +12,4 @@ This is the layer that takes the incoming API-agnostic instructions and structur
 
 **The engine layer**
 
-This is the layer that all game code communicates with. This is the layer that takes incoming instructions and structures and redirects them to the relevant translation layer based on the target API. Code outside of this layer should never have to care about what underlying API is used.
+This is the layer that all game code communicates with. This is the layer that takes incoming instructions and structures and redirects them to the relevant translation layer based on the target API. Code outside of this layer should never have to care about what underlying API is used. This is also the layer that is responsible for doing non-target API-specific things, such as calculating the view matrix every frame.

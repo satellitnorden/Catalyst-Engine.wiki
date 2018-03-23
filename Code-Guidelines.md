@@ -41,3 +41,7 @@ This can be done in line instead if you have a get function that returns a non-c
 **If a function argument is integral and is expected to always be known at compile-time, make it a template argument.**
 
 This will lead to longer compile-times and larger code size, but will yield faster runtime code and less instruction cache misses, which makes it worth it in the end.
+
+**Prefer passing a pointer and a count to functions instead of passing one of the various array types.**
+
+In the Catalyst Engine, there is both a DynamicArray and a StaticArray class defined. Along with that, there is the regular C-style array. C++ also has support for their own std::array and std::vector classes. Designing functions to take in a pointer and a count makes this function callable with any of the mentioned types, and yields great flexibility in how the caller allocates the memory for the array. If the values of a given container is known at compile-time, then a StaticArray/C-style array/std::array will be more efficient to allocate/deallocate since they are stack allocated, and can then without problems be sent to the function.

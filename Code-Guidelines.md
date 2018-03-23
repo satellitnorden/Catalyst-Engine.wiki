@@ -37,3 +37,7 @@ Consider that you want to modify the X component of the position of an entity. I
 3. Set the position again, triggering a write to both the X, Y and Z components, even though the Y and Z components hasn't changed!
 
 This can be done in line instead if you have a get function that returns a non-const reference.
+
+**If a function argument is integral and is expected to always be known at compile-time, make it a template argument.**
+
+This will lead to longer compile-times and larger code size, but will yield faster runtime code and less instruction cache misses, which makes it worth it in the end.
